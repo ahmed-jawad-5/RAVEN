@@ -44,7 +44,7 @@ def load_goku():
 def predict(model, texts):
     """Uses Goku's own preprocessing + TF-IDF. Returns (labels, decision scores)."""
     clf, tfidf = model
-    X = tfidf.transform([clean_text(t) for t in texts])
+    X = tfidf.transform([clean_text(t, config.USE_DEFENSE) for t in texts])
     return clf.predict(X), clf.decision_function(X)
 
 
@@ -91,7 +91,7 @@ def run_attack(model, text, true_label, attack, sentence_id):
     candidates = ATTACKS[attack].generate(text, rng, config.MAX_MODS, config.MAX_CANDIDATES)
     seen, queries, best = {text}, 0, None
     for cand, mods in candidates:
-        if cand in seen or clean_text(cand) == "":     # skip duplicates / nothing left to classify
+        if cand in seen or clean_text(cand, config.USE_DEFENSE) == "":    # skip duplicates / nothing left to classify
             continue
         seen.add(cand)
         label, score = predict(model, [cand])

@@ -4,6 +4,8 @@ preprocess.py  –  Roman Urdu text cleaning pipeline
 
 import re
 import string
+from config import HOMOGLYPHS
+REVERSE_HOMOGLYPHS = {cyr: lat for lat, cyr in HOMOGLYPHS.items()}
 
 # ── Roman Urdu stopwords ────────────────────────────────────────────────────
 STOPWORDS = {
@@ -21,7 +23,7 @@ STOPWORDS = {
 }
 
 
-def clean_text(text: str) -> str:
+def clean_text(text: str, normalize_homoglyphs: bool = False) -> str:
     """Clean a single Roman Urdu text string."""
     if not isinstance(text, str):
         return ""
@@ -38,6 +40,8 @@ def clean_text(text: str) -> str:
     # Remove numbers
     text = re.sub(r"\d+", "", text)
 
+    if normalize_homoglyphs:
+        text = "".join(REVERSE_HOMOGLYPHS.get(ch, ch) for ch in text)
     # Remove punctuation and special characters (keep only letters and spaces)
     text = re.sub(r"[^a-z\s]", " ", text)
 
