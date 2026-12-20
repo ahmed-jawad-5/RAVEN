@@ -20,3 +20,7 @@ data/evaluation_summary.csv
 # Human review results (see note below)
 data/attack_results.csv
 data/adversarial_train.csv
+
+fl/
+Model/svm.pkl
+Model/tfidf.pkl
