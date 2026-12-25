@@ -24,3 +24,5 @@ data/adversarial_train.csv
 fl/
 Model/svm.pkl
 Model/tfidf.pkl
+
+reports/
