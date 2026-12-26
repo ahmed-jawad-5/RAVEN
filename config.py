@@ -19,7 +19,7 @@ TEST_SIZE = 0.2
 
 # --- Team split: each member reviews a different slice of the data -----------
 NUM_MEMBERS = 5           # same on every laptop
-MEMBER_ID = 1             # CHANGE PER LAPTOP: 1, 2, 3, 4 or 5
+MEMBER_ID = 2            # CHANGE PER LAPTOP: 1, 2, 3, 4 or 5
 
 # --- Everything below must be IDENTICAL on every laptop ----------------------
 SEED = 42                 # seed for review order and candidate ordering

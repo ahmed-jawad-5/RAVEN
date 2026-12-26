@@ -135,3 +135,6 @@ and agree as a team before changing them, because everyone should review with th
 | `InconsistentVersionWarning` | Wrong Python or scikit-learn version. Redo step 3 with Python 3.12. |
 | `model file not found` | `svm.pkl` or `tfidf.pkl` is missing from `Model/`. |
 | Strange characters in the terminal | Use a terminal with UTF-8 support (Windows Terminal, or any Linux/macOS terminal). |
+
+## Encrypted federated learning
+See [HE_README.md](HE_README.md).

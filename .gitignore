@@ -26,3 +26,10 @@ Model/svm.pkl
 Model/tfidf.pkl
 
 reports/
+
+keys/
+server_kit/
+fl/local/
+*.raven
+__pycache__/
+.venv/
